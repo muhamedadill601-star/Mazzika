@@ -707,7 +707,7 @@ async function collectPay(id,method){
 async function deleteOrd(id,no){
   const o=findOrder(id); if(!o) return;
   if(!await confirmDlg('حذف الطلب #'+no+' نهائياً؟','حذف')) return;
-  await adjustStock(o.items||,[],no);
+  await adjustStock(o.items||[], [], no);
   const r=await write(deleteDoc(doc(db,'orders',id)));
   if(r==='error') return;
   closeSheet(); logAct('delete_order','حذف طلب #'+no,no); toast('تم الحذف ✓');
